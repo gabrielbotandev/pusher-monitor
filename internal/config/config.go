@@ -5,6 +5,8 @@ import (
 	"os"
 	"strconv"
 
+	"pusher-monitor/internal/version"
+
 	"github.com/joho/godotenv"
 )
 
@@ -78,7 +80,7 @@ func (c *Config) WebSocketURL() string {
 	if c.SSL {
 		scheme = "wss"
 	}
-	return fmt.Sprintf("%s://%s:%d/app/%s?protocol=7&client=pusher-monitor&version=1.0.0",
-		scheme, c.Host, c.Port, c.Key)
+	return fmt.Sprintf("%s://%s:%d/app/%s?protocol=7&client=pusher-monitor&version=%s",
+		scheme, c.Host, c.Port, c.Key, version.Version)
 }
 

@@ -12,11 +12,13 @@ However, it works with any Pusher-compatible server. Feel free to fork this proj
 
 - Connect to any Pusher-compatible WebSocket server
 - Support for public, private, and presence channels
-- Real-time event monitoring with colorful output
-- Pretty-printed JSON data
+- Real-time event monitoring with beautiful, colorful output
+- Clean ASCII art banner with gradient effects
+- Smart JSON data formatting with color-coded values
 - Interactive CLI with channel selection
 - Automatic authentication for private/presence channels
 - Keep-alive ping mechanism
+- Minimalist event display for better readability
 
 ## Prerequisites
 
@@ -36,7 +38,7 @@ go version
 1. Clone this repository (or download the source code):
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/gabrielbotandev/pusher-monitor
 cd pusher-monitor
 ```
 
@@ -125,9 +127,11 @@ The tool will automatically add the appropriate prefix (`private-` or `presence-
 Here's what a typical session looks like:
 
 ```
-╔═══════════════════════════════════════════╗
-║        PUSHER MONITOR v1.0.0              ║
-╚═══════════════════════════════════════════╝
+    ____                     __                      __  ___                   _    __
+   / __ \  __  __   _____   / /_   ___    _____     /  |/  /  ____    ____    (_)  / /_  ____    _____
+  / /_/ / / / / /  / ___/  / __ \ / _ \  / ___/    / /|_/ /  / __ \  / __ \  / /  / __/ / __ \  / ___/
+ / ____/ / /_/ /  (__  )  / / / //  __/ / /       / /  / /  / /_/ / / / / / / /  / /_  / /_/ / / /
+/_/      \__,_/  /____/  /_/ /_/ \___/ /_/       /_/  /_/   \____/ /_/ /_/ /_/   \__/  \____/ /_/
 
 Channel Name: my-test-channel
 Channel Type:
@@ -141,24 +145,18 @@ Choose (1-3): 1
 [OK] Subscribed to channel: my-test-channel
 [..] Waiting for events... (Ctrl+C to exit)
 
-────────────────────────────────────────────
-[14:32:15] EVENT: message-sent
-Channel: my-test-channel
-{
-  "user": "john_doe",
-  "message": "Hello, World!",
-  "timestamp": 1234567890
-}
-────────────────────────────────────────────
+[14:32:15] message-sent
+  message: Hello, World!
+  timestamp: 1234567890
+  user: john_doe
 
-────────────────────────────────────────────
-[14:32:18] EVENT: user-joined
-Channel: my-test-channel
-{
-  "user_id": "user_123",
-  "username": "jane_smith"
-}
-────────────────────────────────────────────
+[14:32:18] user-joined
+  user_id: user_123
+  username: jane_smith
+
+[14:32:20] status-update
+  online: true
+  status: active
 
 ^C
 [!!] Closing...
@@ -185,9 +183,11 @@ pusher-monitor/
 ├── .env                       # Your configuration (gitignored)
 └── internal/
     ├── cli/
-    │   └── cli.go            # CLI formatting and user prompts
+    │   └── cli.go            # CLI formatting, colors, and user prompts
     ├── config/
     │   └── config.go         # Environment configuration loader
+    ├── version/
+    │   └── version.go        # Application version and metadata
     └── pusher/
         ├── auth.go           # Authentication signature generation
         ├── client.go         # WebSocket client implementation
@@ -198,6 +198,7 @@ pusher-monitor/
 
 - [gorilla/websocket](https://github.com/gorilla/websocket) - WebSocket implementation
 - [joho/godotenv](https://github.com/joho/godotenv) - Environment variable loader
+- [go-figure](https://github.com/common-nighthawk/go-figure) - ASCII art banner generation
 
 ## Troubleshooting
 
